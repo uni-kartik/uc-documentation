@@ -1,0 +1,76 @@
+---
+
+openapi: 3.0.0
+info:
+  title: Marketplace Authentication API
+  version: 1.0.0
+  description: >
+    This REST API is used to get an access token via the GET method from the marketplace for authentication purposes.
+    
+    This REST API is used to get an access token via the GET method from the marketplace for authentication purposes.
+
+    **Tip:** The access token received in response is required in Header (`apiKey`) in all subsequent API requests.
+servers:
+  - url: https://{MarketplaceBaseUrl}
+    variables:
+      MarketplaceBaseUrl:
+        default: api.marketplace.com
+paths:
+  /authToken:
+    get:
+      summary: Get Authentication Token
+      description: Validates user credentials to issue a unique access token for the seller.
+      operationId: getAuthToken
+      tags:
+        - Authentication
+      parameters:
+        - name: username
+          in: query
+          description: Seller Username
+          required: true
+          schema:
+            type: string
+          example: "abc"
+        - name: password
+          in: query
+          description: Seller Password
+          required: true
+          schema:
+            type: string
+          example: "123"
+      responses:
+        '200':
+          description: Successful response containing the auth token.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: SUCCESS
+                  accessToken:
+                    type: string
+                    example: "as23djaexnsnJsnJSW34snapl"
+        '401':
+          description: Invalid Credentials
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: FAILED
+                  error_code:
+                    type: string
+                    example: AUTH_001
+                  message:
+                    type: string
+                    example: Invalid username or password
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: apiKey
