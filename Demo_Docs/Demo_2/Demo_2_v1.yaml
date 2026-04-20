@@ -1,0 +1,59 @@
+openapi: 3.0.0
+info:
+  title: Bookstore API
+  description: An API to manage a digital bookstore inventory.
+  version: 1.0.0
+servers:
+  - url: https://api.bookstore.com/v1
+
+paths:
+  /books:
+  # ENDPOINT 1: GET (Retrieve data)
+    get:
+      summary: Get all books
+      description: Returns a list of all books currently in the store.
+      responses:
+        '200':
+          description: A successful list of books.
+          content:
+            application/json:
+              example:
+                - id: 101
+                  title: "The Hobbit"
+                  author: "J.R.R. Tolkien"
+                - id: 102
+                  title: "1984"
+                  author: "George Orwell"
+
+    # ENDPOINT 2: POST (Send new data)
+    post:
+      summary: Add a new book
+      description: Adds a completely new book to the inventory.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              title: "Dune"
+              author: "Frank Herbert"
+      responses:
+        '201':
+          description: Book successfully created.
+
+  # ENDPOINT 3: DELETE (Remove data using a Path Parameter)
+  /books/{id}:
+    delete:
+      summary: Delete a specific book
+      description: Deletes a book from the inventory using its ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The unique ID of the book.
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Book successfully deleted (No content returned).
+        '404':
+          description: Book ID not found.
